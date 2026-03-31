@@ -1,0 +1,21 @@
+# Ignore all markdown files by default
+*.md
+# Specifically include README.md
+!README.md
+
+# Ignore text logs
+*.log
+*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# System
+.DS_Store
+Thumbs.db
+
+# Any other ignores

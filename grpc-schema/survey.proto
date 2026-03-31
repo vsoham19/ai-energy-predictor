@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package survey;
+
+
+
+service SurveyService {
+  // Takes the 5 survey answers and returns an energy-state prediction
+  rpc Predict (SurveyRequest) returns (PredictResponse);
+}
+
+// Request message — matches the 5 survey questions
+message SurveyRequest {
+  int32 q1 = 1;   // Question 1 score (1–5)
+  int32 q2 = 2;   // Question 2 score (1–5)
+  int32 q3 = 3;   // Question 3 score (1–5)
+  int32 q4 = 4;   // Question 4 score (1–5)
+  int32 q5 = 5;   // Question 5 score (1–5, will be reverse-scored)
+}
+
+// Response message — the AI model's predicted energy state label
+message PredictResponse {
+  string energy_state = 1;   // e.g. "High Energy", "Low Energy"
+  string error        = 2;   // empty string on success, error message on failure
+}

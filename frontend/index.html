@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Survey | AI Energy Prediction</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Wellness Assessment</h1>
+            <p>Discover your current energy state with our AI-powered survey.</p>
+        </header>
+        
+        <main id="survey-container">
+            <form id="survey-form">
+                <div class="question">
+                    <label for="q1">1. How energetic do you feel right now? (1-5)</label>
+                    <input type="range" id="q1" name="q1" min="1" max="5" value="3" step="1">
+                    <div class="range-labels"><span>Low</span><span>High</span></div>
+                </div>
+                
+                <div class="question">
+                    <label for="q2">2. How motivated are you to complete your tasks today? (1-5)</label>
+                    <input type="range" id="q2" name="q2" min="1" max="5" value="3" step="1">
+                    <div class="range-labels"><span>Low</span><span>High</span></div>
+                </div>
+                
+                <div class="question">
+                    <label for="q3">3. How well did you sleep last night? (1-5)</label>
+                    <input type="range" id="q3" name="q3" min="1" max="5" value="3" step="1">
+                    <div class="range-labels"><span>Poor</span><span>Excellent</span></div>
+                </div>
+                
+                <div class="question">
+                    <label for="q4">4. How focused is your mind currently? (1-5)</label>
+                    <input type="range" id="q4" name="q4" min="1" max="5" value="3" step="1">
+                    <div class="range-labels"><span>Distracted</span><span>Laser-focused</span></div>
+                </div>
+                
+                <div class="question">
+                    <label for="q5">5. How stressed do you feel? (1-5)</label>
+                    <input type="range" id="q5" name="q5" min="1" max="5" value="3" step="1">
+                    <div class="range-labels"><span>Calm</span><span>Stressed</span></div>
+                </div>
+                
+                <button type="submit" id="submit-btn">Get Prediction</button>
+            </form>
+        </main>
+        
+        <div id="result-container" class="hidden">
+            <h2>Your Energy State</h2>
+            <div id="result-badge" class="badge"></div>
+            <p id="result-text"></p>
+            <button id="retry-btn">Take Survey Again</button>
+        </div>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>AI is analyzing your responses...</p>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
